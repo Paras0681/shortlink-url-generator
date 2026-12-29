@@ -10,7 +10,7 @@ export default function App() {
 
   useEffect(() => {
     const ping = () =>
-      fetch("/health").then((r) => r.json()).then((d) => setUp(d.status === "ok"), () => setUp(false));
+      fetch("/api/health").then((r) => r.json()).then((d) => setUp(d.status === "ok"), () => setUp(false));
     ping();
     const id = setInterval(ping, 10 * 60 * 1000);
     return () => clearInterval(id);
