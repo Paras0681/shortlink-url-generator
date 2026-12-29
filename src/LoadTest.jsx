@@ -5,6 +5,7 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, Responsi
 const USERS = 100, SPAWN = 10
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const pct = (a, p) => (a.length ? [...a].sort((x, y) => x - y)[Math.floor((a.length - 1) * p)] : 0);
+const BASE = import.meta.env.VITE_API_BASE_URL;
 
 const Chart = ({ title, data, lines }) => (
   <div className="chart">
