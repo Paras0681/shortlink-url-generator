@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from "recharts";
 
 // Fixed profile: each user does ~1 action/sec (create 1 : redirect 10 : analytics 2)
-const USERS = 100, SPAWN = 10, BASE = "http://137.23.62.42"; // use your shared BASE here
+const USERS = 100, SPAWN = 10
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const pct = (a, p) => (a.length ? [...a].sort((x, y) => x - y)[Math.floor((a.length - 1) * p)] : 0);
 

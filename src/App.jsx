@@ -3,6 +3,7 @@ import TestApi from "./TestApi";
 import LoadTest from "./LoadTest";
 
 const tabs = { "Test API": TestApi, "Load test": LoadTest };
+const BASE = import.meta.env.VITE_API_BASE_URL;
 
 export default function App() {
   const [tab, setTab] = useState("Test API");
@@ -10,7 +11,7 @@ export default function App() {
 
   useEffect(() => {
     const ping = () =>
-      fetch("/api/health").then((r) => r.json()).then((d) => setUp(d.status === "ok"), () => setUp(false));
+      fetch(`${BASE}/api/health`).then((r) => r.json()).then((d) => setUp(d.status === "ok"), () => setUp(false));
     ping();
     const id = setInterval(ping, 10 * 60 * 1000);
     return () => clearInterval(id);
