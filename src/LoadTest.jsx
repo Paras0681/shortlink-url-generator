@@ -35,15 +35,25 @@ export default function LoadTest() {
 
     // records latency, failures and 429s for one request
     const hit = async (url, opts, isOk) => {
+      console.log("REQUEST URL:", url);
+
       const t = performance.now();
       w.total++;
+
       try {
         const r = await fetch(url, opts);
         w.lat.push(performance.now() - t);
-        if (r.status === 429) { r429++; w.r429++; }
-        else if (!isOk(r)) w.fail++;
+
+        if (r.status === 429) {
+          r429++;
+          w.r429++;
+        } else if (!isOk(r)) {
+          w.fail++;
+        }
+
         return r;
-      } catch {
+      } catch (error) {
+        console.error("FETCH ERROR:", error);
         w.fail++;
       }
     };
