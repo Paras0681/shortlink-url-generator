@@ -35,8 +35,6 @@ export default function LoadTest() {
 
     // records latency, failures and 429s for one request
     const hit = async (url, opts, isOk) => {
-      console.log("REQUEST URL:", url);
-
       const t = performance.now();
       w.total++;
 

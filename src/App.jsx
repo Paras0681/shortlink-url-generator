@@ -4,7 +4,6 @@ import LoadTest from "./LoadTest";
 
 const tabs = { "Test API": TestApi, "Load test": LoadTest };
 const BASE = import.meta.env.VITE_API_BASE_URL;
-console.log("API BASE:", BASE);
 
 export default function App() {
   const [tab, setTab] = useState("Test API");
