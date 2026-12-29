@@ -4,7 +4,7 @@ export default function TestApi() {
   const [url, setUrl] = useState("https://www.youtube.com/");
   const [code, setCode] = useState("");
   const [out, setOut] = useState({});
-  const BASE = "http://137.23.62.42";
+  const BASE = import.meta.env.VITE_API_BASE_URL;
 
   const call = async (key, path, opts) => {
     setOut((o) => ({ ...o, [key]: "Loading…" }));
