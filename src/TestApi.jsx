@@ -4,6 +4,7 @@ export default function TestApi() {
   const [url, setUrl] = useState("https://www.youtube.com/");
   const [code, setCode] = useState("");
   const [out, setOut] = useState({});
+  const BASE = "http://137.23.62.42";
 
   const call = async (key, path, opts) => {
     setOut((o) => ({ ...o, [key]: "Loading…" }));
