@@ -9,8 +9,9 @@ It's basically a react dashboard made to test system from browser.
 
 ## **Links**
 
-**Live demo:** [https://shortlink-url-generator.vercel.app/](https://shortlink-url-generator.vercel.app/)
 **Backend repo:** [Paras0681/shortlink-backend](https://github.com/Paras0681/shortlink-backend)
+
+**Live demo:** [https://shortlink-url-generator.vercel.app/](https://shortlink-url-generator.vercel.app/)
 
 ## **Features:**
 
@@ -24,7 +25,7 @@ It's basically a react dashboard made to test system from browser.
 
 **Load test tab:** - This tab runs load test from browser (shown in above gif) against the live backend and charts metrics such as RPS req/sec, p95, `429` responses, total active users.
 
-#NOTE For heavier tests, the backend repo includes a Locust service
+NOTE: For heavier tests, the backend repo includes a Locust service
 
 ![alt text](image-1.png)
 
@@ -41,8 +42,8 @@ npm
 Requires Node.js 18 or newer.
 
 ```bash
-git clone <this repo's URL>
-cd <this repo's folder>
+git clone <this repo URL>
+cd <this repo folder>
 npm install
 touch .env # VITE_API_URL= http://localhost:8000 (set your backend api link)
 npm run dev
@@ -63,13 +64,13 @@ Vite reads variables with the `VITE_` prefix at build time, so restart the dev s
 The browser is only allowed to read API responses from origins the backend trusts, so the dashboard's address must be listed in the backend's `CORS_ALLOWED_ORIGINS` setting.
 
 ```
-development: `http://localhost:5173`
-production: add the dashboard's deployed address, and redeploy the backend
+for development: `http://localhost:5173`
+for production: add the dashboard's deployed address, and redeploy the backend
 ```
 
 `http://localhost:5173` and `http://127.0.0.1:5173` count as different origins, so open the dashboard using the address that is in the list.
 
-#NOTE If the dashboard is served over HTTPS, the API must be served over HTTPS too. Browsers block HTTPS pages from calling a plain `http://` API (mixed content), and the console shows a blocked-request error.
+NOTE: If the dashboard is served over HTTPS, the API must be served over HTTPS too. Browsers block HTTPS pages from calling a plain `http://` API (mixed content), and the console shows a blocked-request error.
 
 ## Build and deploy
 
